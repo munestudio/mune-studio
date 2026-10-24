@@ -148,7 +148,35 @@
   }
   .hero-film-stage{
     position:absolute;top:0;left:0;width:1920px;height:1080px;
-    transform-origin:top left;background:#fff;overflow:hidden;
+    transform-origin:top left;background:#fff;overflow:hidden;z-index:1;
+    visibility:hidden; /* avoid a flash of the unscaled 1920px canvas before resize() runs */
+  }
+  .hf-ignition{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:#0a0a0d;opacity:1;
+    transition:opacity .7s cubic-bezier(.4,0,.2,1);
+  }
+  .hf-ignition.hf-ignition-out{opacity:0;}
+  .hf-ignition-glow{
+    position:absolute;left:21%;top:24%;width:160%;aspect-ratio:1/1;
+    transform:translate(-50%,-50%) scale(.045);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,186,140,1) 0%, rgba(255,120,55,1) 32%, rgba(255,90,40,1) 52%, rgba(255,90,40,.9) 70%, rgba(255,90,40,.55) 100%);
+    opacity:0;
+  }
+  /* 작은 점(달빛)이 커져서 화면을 주황빛으로 채운 뒤, 다시 작은 점으로 되돌아가며
+     그 자리에서 이어지는 hf-disc(브랜드 포인트)로 자연스럽게 연결됩니다. */
+  .hf-ignition-glow.hf-ignition-glow-on{
+    animation:hfIgniteGrow 1.9s cubic-bezier(.3,.1,.25,1) forwards;
+  }
+  @keyframes hfIgniteGrow{
+    0%{transform:translate(-50%,-50%) scale(.045);opacity:0;}
+    6%{opacity:1;}
+    48%{transform:translate(-50%,-50%) scale(1);opacity:1;}
+    100%{transform:translate(-50%,-50%) scale(.045);opacity:1;}
+  }
+  @media (max-width:720px){
+    .hf-ignition-glow{left:30%;top:22%;}
   }
   .hf-disc{
     position:absolute;border-radius:50%;background:var(--orange);z-index:0;
@@ -212,6 +240,28 @@
   @media (max-width:720px){
     .hero-film-section{padding-top:64px;}
     .hero-film-wrap{aspect-ratio:5/4;}
+    /* 모바일에서는 전체 1920px 캔버스를 그대로 축소만 하기 때문에, 제목(94px)처럼
+       큰 글자는 축소돼도 잘 보이지만 본문/캡션/버튼처럼 작은 글자는 PC 비율
+       그대로 줄어들어 실제 화면에서 글자가 너무 작아 보였음. 작은 텍스트 요소들의
+       원본(1920px 기준) 폰트 크기를 모바일에서만 키워 화면에 실제로 읽히는
+       크기를 PC와는 다른, 모바일에 맞는 비율로 보정함. */
+    .hf-eyebrow{font-size:46px;}
+    .hf-body{font-size:58px;line-height:1.75;}
+    /* 영문 보조 태그라인은 PC에서 우측 하단 여백에 떠 있도록 배치된 요소라,
+       모바일 크롭 화면(좌측 2/3만 보임)에서는 본문 문단과 같은 세로 영역에
+       겹쳐 보이고 글자도 커지면서 충돌이 더 두드러져 숨김 처리함. */
+    .hf-tagline{display:none;}
+    .hf-chip{font-size:56px;padding:16px 34px;}
+    .hf-cta{font-size:54px;padding:20px 42px;}
+    .hf-close-sub{font-size:44px;}
+    /* 캡션은 원래 전체 1920px 캔버스 기준 가운데 정렬인데, 모바일은 화면 좌측으로
+       크롭해서 보여주기 때문에 폰트를 키우면 캔버스 중앙 기준 텍스트가 크롭 영역
+       오른쪽 바깥으로 잘려나감. 다른 좌측 정렬 요소들과 동일하게 left:160px 기준
+       왼쪽 정렬로 바꾸고 자간을 살짝 좁혀 크롭 영역 안에 완전히 들어오게 함. */
+    .hf-caption{
+      font-size:40px;letter-spacing:.16em;
+      left:160px;right:auto;width:auto;text-align:left;
+    }
   }
 
   /* ---------- marquee ---------- */
@@ -548,6 +598,9 @@
   <!-- HERO -->
   <section class="hero-film-section">
     <div class="hero-film-wrap" id="heroFilmWrap">
+      <div class="hf-ignition" id="hfIgnition">
+        <div class="hf-ignition-glow" id="hfIgnitionGlow"></div>
+      </div>
       <div class="hero-film-stage" id="filmStage">
         <div class="hf-disc" id="hfDisc"></div>
 
@@ -1067,17 +1120,32 @@
       // hero copy too small, since it was tuned for a wide desktop canvas.
       // We zoom the stage in and let the taller mobile wrap (see CSS) crop
       // the excess on the right, keeping the left-anchored copy full-size.
+      // zoom/offset are tuned so the WIDEST left-anchored block (the
+      // "작은 브랜드의 고유한 매력을..." statement line + CTA button, which
+      // spans stage-x 160–1560) stays fully inside the crop window — a
+      // tighter zoom used to clip straight through that line's characters.
       const mobile = window.innerWidth <= 720;
-      const zoom = mobile ? 1.42 : 1;
+      const zoom = mobile ? 1.3 : 1;
       const scale = (wrapEl.clientWidth / W) * zoom;
       stageEl.style.transform = `scale(${scale})`;
       // Nudge the crop window right a bit so the centered "MUNE STUDIO"
       // close scene isn't clipped, while staying well left of the
       // left-anchored copy (which starts at x:160 in stage space).
-      stageEl.style.left = mobile ? `${-120 * scale}px` : '0px';
+      stageEl.style.left = mobile ? `${-122 * scale}px` : '0px';
+      stageEl.style.visibility = 'visible';
     }
     window.addEventListener('resize', resize);
     resize();
+
+    // 첫 진입 연출: 어두운 화면에서 오렌지빛 달빛이 켜지며 점점 밝아지는 1회성 인트로
+    // (브랜드 카피 "달빛으로 브랜드의 장점을 밝히는 디자인 스튜디오"를 시각화)
+    const ignitionEl = document.getElementById('hfIgnition');
+    const ignitionGlowEl = document.getElementById('hfIgnitionGlow');
+    if (ignitionEl && ignitionGlowEl) {
+      requestAnimationFrame(() => { ignitionGlowEl.classList.add('hf-ignition-glow-on'); });
+      setTimeout(() => { ignitionEl.classList.add('hf-ignition-out'); }, 1800);
+      setTimeout(() => { ignitionEl.style.display = 'none'; }, 2600);
+    }
 
     let startTime = null;
     function frame(now) {
