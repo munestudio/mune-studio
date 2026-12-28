@@ -909,25 +909,130 @@
       transform: translateY(-1px);
     }
 
-    .footer-bottom {
-      padding-top: 36px;
+    .site-footer {
+      padding-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      font-size: 13px;
+      color: rgba(245, 246, 248, 0.56);
+    }
+
+    .footer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 20px;
-      font-size: 13px;
-      color: rgba(245, 246, 248, 0.52);
+    }
+
+    .footer-contact-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-contact-meta a {
+      color: var(--accent-gold-soft);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact-meta a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-hours {
+      color: rgba(245, 246, 248, 0.6);
+      letter-spacing: 0.01em;
     }
 
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: rgba(245, 246, 248, 0.68);
+      transition: color 0.2s ease;
     }
 
     .footer-links a:hover {
-      color: #fff;
+      color: #FFFFFF;
+    }
+
+    .footer-dot {
+      color: rgba(245, 246, 248, 0.25);
+      user-select: none;
+    }
+
+    .footer-social-btn {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(245, 246, 248, 0.16);
+      color: rgba(245, 246, 248, 0.78) !important;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .footer-social-btn:hover {
+      border-color: var(--accent-gold-soft);
+      color: var(--accent-gold-soft) !important;
+      background: rgba(181, 148, 97, 0.10);
+    }
+
+    .footer-top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 199, 166, 0.32);
+      color: var(--accent-gold-soft) !important;
+      font-size: 14px;
+      line-height: 1;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .footer-top-btn:hover {
+      background: rgba(181, 148, 97, 0.18);
+      border-color: var(--accent-gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .footer-biz {
+      padding-top: 22px;
+      border-top: 1px solid rgba(245, 246, 248, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: rgba(245, 246, 248, 0.46);
+    }
+
+    .footer-biz-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+    }
+
+    .footer-sep {
+      color: rgba(245, 246, 248, 0.2);
+      user-select: none;
+    }
+
+    .footer-copy {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: rgba(245, 246, 248, 0.42);
     }
 
     /* ================= MOBILE ================= */
@@ -998,6 +1103,19 @@
       }
       .form-row {
         grid-template-columns: 1fr;
+      }
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .footer-biz-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .footer-sep {
+        display: none;
       }
     }
 
@@ -1280,7 +1398,7 @@
             10년차 대표 디자이너가 직접 검토 후 빠르게 회신드리겠습니다.
           </p>
           <button type="button" class="email-copy-btn" id="copyEmailBtn">
-            <span>contact@munestudio.kr</span>
+            <span>munestudio.creative@gmail.com</span>
             <span id="copyStatus">복사</span>
           </button>
           <div class="channel-label">QUICK CHANNELS</div>
@@ -1291,8 +1409,10 @@
             <a href="#" class="channel-chip">숨고</a>
             <a href="#" class="channel-chip">Behance</a>
             <a href="#" class="channel-chip">Instagram</a>
-            <a href="#" class="channel-chip">Threads</a>
-            <a href="#" class="channel-chip">Naver Blog</a>
+            <a href="https://www.threads.com/@munestudio.design" class="channel-chip" target="_blank" rel="noopener noreferrer">Threads</a>
+            <a href="https://blog.naver.com/munestudio_" class="channel-chip" target="_blank" rel="noopener noreferrer">Naver Blog</a>
+            <a href="https://litt.ly/munestudio" class="channel-chip" target="_blank" rel="noopener noreferrer">Litt.ly</a>
+            <a href="https://www.youtube.com/@munestudio1004" class="channel-chip" target="_blank" rel="noopener noreferrer">YouTube</a>
           </div>
         </div>
 
@@ -1336,11 +1456,38 @@
         </form>
       </div>
 
-      <footer class="footer-bottom">
-        <div>© 2026 MUNE STUDIO (뮨스튜디오). All rights reserved.</div>
-        <div class="footer-links">
-          <a href="works.html">전체 포트폴리오</a>
-          <a href="privacy.html">개인정보처리방침</a>
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-contact-meta">
+            <a href="mailto:munestudio.creative@gmail.com">munestudio.creative@gmail.com</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <span class="footer-hours">Mon–Fri 10:00–19:00 (KST)</span>
+          </div>
+          <div class="footer-links">
+            <a href="works.html">전체 포트폴리오</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <a href="privacy.html">개인정보처리방침</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <a href="#" class="footer-social-btn" aria-label="Instagram">IG</a>
+            <a href="#" class="footer-social-btn" aria-label="Behance">Be</a>
+            <a href="#top" class="footer-top-btn" aria-label="맨 위로 이동">↑</a>
+          </div>
+        </div>
+
+        <div class="footer-biz">
+          <div class="footer-biz-line">
+            <span>MUNE STUDIO · munestudio.kr</span>
+            <span class="footer-sep">|</span>
+            <span>상호명: 뮨스튜디오(MUNE STUDIO)</span>
+            <span class="footer-sep">|</span>
+            <span>대표: 송진희</span>
+            <span class="footer-sep">|</span>
+            <span>사업자등록번호: 486-01-03815</span>
+          </div>
+          <div class="footer-biz-line">
+            <span>사업장 소재지: 대전광역시 유성구 은구비남로33번길 13-8, 3층 3408호(지족동, 양지빌딩)</span>
+          </div>
+          <div class="footer-copy">© 2026 MUNE STUDIO. All rights reserved.</div>
         </div>
       </footer>
     </div>
@@ -1408,7 +1555,7 @@
 
     // Copy email
     document.getElementById('copyEmailBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText('contact@munestudio.kr').then(() => {
+      navigator.clipboard.writeText('munestudio.creative@gmail.com').then(() => {
         const s = document.getElementById('copyStatus');
         s.textContent = '복사됨';
         setTimeout(() => s.textContent = '복사', 1800);
@@ -1422,7 +1569,7 @@
       e.target.reset();
     });
 
-    // Version A Final: Planetary Dome Corona + Evenodd Upward-Only Gaussian Rising Wave (10.6s)
+    // Version A Final: Born-from-Darkness Dome Line Draw + Synced Corona + Rising Gaussian Wave (10.6s)
     (function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
@@ -1450,6 +1597,18 @@
         [1.00, 0.000]
       ];
 
+      function clamp01(x) {
+        return Math.max(0, Math.min(1, x));
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function easeInOutSine(x) {
+        return -(Math.cos(Math.PI * x) - 1) / 2;
+      }
+
       function addMixedGaussian(grad, rgbInner, rgbOuter, peakAlpha) {
         for (let i = 0; i < GAUSS.length; i++) {
           const [u, f] = GAUSS[i];
@@ -1462,7 +1621,8 @@
       }
 
       function makeCosHorizMask(targetCtx, cx, halfSpan) {
-        const g = targetCtx.createLinearGradient(cx - halfSpan, 0, cx + halfSpan, 0);
+        const span = Math.max(4, halfSpan);
+        const g = targetCtx.createLinearGradient(cx - span, 0, cx + span, 0);
         const steps = 12;
         for (let i = 0; i <= steps; i++) {
           const p = i / steps;
@@ -1474,7 +1634,8 @@
       }
 
       function makeHairlineGrad(cx, y, halfSpan, rCore, gCore, bCore, rEdge, gEdge, bEdge, peakAlpha) {
-        const g = ctx.createLinearGradient(cx - halfSpan, y, cx + halfSpan, y);
+        const span = Math.max(4, halfSpan);
+        const g = ctx.createLinearGradient(cx - span, y, cx + span, y);
         const steps = 10;
         for (let i = 0; i <= steps; i++) {
           const p = i / steps;
@@ -1486,14 +1647,6 @@
           g.addColorStop(p, `rgba(${r}, ${gr}, ${b}, ${(peakAlpha * a).toFixed(4)})`);
         }
         return g;
-      }
-
-      function easeOutCubic(x) {
-        return 1 - Math.pow(1 - x, 3);
-      }
-
-      function easeInOutSine(x) {
-        return -(Math.cos(Math.PI * x) - 1) / 2;
       }
 
       function resize() {
@@ -1550,7 +1703,7 @@
 
         const rTight = isMobile ? 1.15 : 1.12;
         const gTight = coronaCtx.createRadialGradient(0, 0, 1.0, 0, 0, rTight);
-        addMixedGaussian(gTight, [255, 250, 240], [230, 214, 184], 0.72 * strength);
+        addMixedGaussian(gTight, [255, 250, 240], [230, 214, 184], 0.76 * strength);
         coronaCtx.fillStyle = gTight;
         coronaCtx.beginPath();
         coronaCtx.arc(0, 0, rTight, 0, Math.PI * 2);
@@ -1574,49 +1727,102 @@
         const domeTopY = height - (isMobile ? 108 : 136);
         const cy = domeTopY + ry;
 
-        // 10.6s seamless periodic loop (zero jump at t = 1.0 -> 0.0)
-        const drawRaw = Math.min(1, t / 0.28);
+        // 10.6s Born-from-Darkness Choreography:
+        // 0.00 -> 0.05 : 완전한 어둠 (#07090F, 돔/빛 0)
+        // 0.05 -> 0.30 : 중앙 점화 후 돔 라인이 양옆으로 그려지며 등장
+        // 0.08 -> 0.34 : 돔 성장에 맞춰 코로나·대기 미스트가 0에서 서서히 점등
+        // 0.24 -> 0.88 : 수직 디퓨즈 웨이브가 돔 위로 부드럽게 상승 후 소멸
+        // 0.72 -> 0.94 : 빛이 먼저 가라앉고 돔 라인이 마지막에 0으로 페이드 아웃
+        // 0.94 -> 1.00 : 순수 어둠 정적 후 자연스럽게 재시작
+
+        // Dome hairline progression & opacity (NO static ghost stroke!)
+        const drawRaw = clamp01((t - 0.05) / 0.25);
         const drawP = easeOutCubic(drawRaw);
-        const waveRaw = Math.max(0, Math.min(1, (t - 0.14) / 0.86));
+        const lineIn = easeOutCubic(clamp01((t - 0.05) / 0.05));
+        const lineOut = 1 - easeInOutSine(clamp01((t - 0.78) / 0.16));
+        const lineAlpha = lineIn * lineOut;
+
+        // Center ignition spark (0.05 -> 0.24)
+        const sparkRaw = clamp01((t - 0.05) / 0.19);
+        const sparkEnv = sparkRaw > 0 && sparkRaw < 1 ? Math.sin(sparkRaw * Math.PI) : 0;
+
+        // Synced corona (starts strictly at 0, expands left-right with the dome curve, dissolves to 0)
+        const coronaExpand = 0.08 + 0.92 * easeOutCubic(clamp01((t - 0.07) / 0.27));
+        const coronaIn = easeInOutSine(clamp01((t - 0.08) / 0.22));
+        const coronaOut = 1 - easeInOutSine(clamp01((t - 0.72) / 0.18));
+        const coronaStrength = coronaIn * coronaOut;
+
+        // Horizon atmospheric mist (starts strictly at 0, fades completely to 0)
+        const atmIn = easeInOutSine(clamp01((t - 0.14) / 0.24));
+        const atmOut = 1 - easeInOutSine(clamp01((t - 0.72) / 0.20));
+        const atmEnv = atmIn * atmOut;
+
+        // Vertically-rising diffuse wave (starts strictly at 0, floats upward, dissolves to 0)
+        const waveRaw = clamp01((t - 0.24) / 0.64);
         const waveRise = easeInOutSine(waveRaw);
-        const waveEnv = Math.pow(Math.sin(waveRaw * Math.PI), 1.15);
-        const breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 - Math.PI * 0.5);
-        const lineFade = t > 0.82 ? 1 - easeInOutSine((t - 0.82) / 0.18) : 1;
+        const waveEnv = waveRaw > 0 && waveRaw < 1 ? Math.pow(Math.sin(waveRaw * Math.PI), 1.2) : 0;
 
         // 돔 위쪽만 남기는 evenodd 클리핑 (아래쪽 빛 0, 사각형 테두리 0)
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(-120, -120, width + 240, height + 240);
-        ctx.moveTo(cx + rx, cy);
-        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.clip('evenodd');
+        if (atmEnv > 0.001 || coronaStrength > 0.001 || waveEnv > 0.001 || sparkEnv > 0.001) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(-120, -120, width + 240, height + 240);
+          ctx.moveTo(cx + rx, cy);
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.clip('evenodd');
 
-        // 1. 넓은 수평 대기 미스트 (플래티넘-실버 외곽 → #07090F 자연 감쇠)
-        const atmRx = isMobile ? width * 0.86 : width * 0.52;
-        const atmRy = height * (isMobile ? 0.54 : 0.58) * (0.86 + 0.16 * breath);
-        drawEllipticalGlow(cx, domeTopY + 10, atmRx, atmRy, [228, 214, 186], [174, 188, 218], 0.25 + 0.09 * breath);
+          // 1. 넓은 수평 대기 미스트 (0에서 차올라 0으로 소멸)
+          if (atmEnv > 0.001) {
+            const atmRx = isMobile ? width * 0.86 : width * 0.52;
+            const atmRy = height * (isMobile ? 0.54 : 0.58) * (0.72 + 0.28 * atmIn);
+            drawEllipticalGlow(
+              cx,
+              domeTopY + 10,
+              atmRx,
+              atmRy,
+              [228, 214, 186],
+              [174, 188, 218],
+              0.30 * atmEnv
+            );
+          }
 
-        // 2. 돔 곡선을 따라 위쪽으로 퍼지는 오프스크린 코로나 (t=0,1 모두 0.72로 연속 연결)
-        const coronaSpanX = Math.min(rx * 0.74, width * 0.52);
-        const coronaStrength = 0.72 + 0.28 * waveEnv;
-        renderCorona(cx, cy, rx, ry, coronaSpanX, coronaStrength, isMobile);
-        ctx.drawImage(coronaCanvas, 0, 0, width, height);
+          // 2. 중앙 점화 글로우 (돔이 처음 태어나는 순간 중앙에서 은은하게 번짐)
+          if (sparkEnv > 0.001) {
+            drawEllipticalGlow(
+              cx,
+              domeTopY + 2,
+              isMobile ? 110 : 190,
+              isMobile ? 54 : 84,
+              [255, 250, 240],
+              [216, 199, 166],
+              0.38 * sparkEnv
+            );
+          }
 
-        // 3. 10.6초 주기로 돔 위에서 떠오르는 수직 디퓨즈 웨이브
-        if (waveRaw > 0 && waveEnv > 0.002) {
-          const riseTravel = height * (isMobile ? 0.30 : 0.36);
-          const waveY = domeTopY + 24 - waveRise * riseTravel;
-          const waveScale = 0.84 + 0.32 * waveRise;
-          const waveRx = (isMobile ? width * 0.70 : width * 0.46) * waveScale;
-          const waveRy = (isMobile ? height * 0.32 : height * 0.34) * waveScale;
+          // 3. 돔 곡선을 따라 위쪽으로 퍼지며 좌우로 확장되는 코로나 (0 -> 1 -> 0)
+          if (coronaStrength > 0.001) {
+            const fullCoronaSpanX = Math.min(rx * 0.74, width * 0.52);
+            const curCoronaSpanX = Math.max(24, fullCoronaSpanX * coronaExpand);
+            renderCorona(cx, cy, rx, ry, curCoronaSpanX, coronaStrength * (0.82 + 0.18 * waveEnv), isMobile);
+            ctx.drawImage(coronaCanvas, 0, 0, width, height);
+          }
 
-          drawEllipticalGlow(cx, waveY, waveRx, waveRy, [244, 232, 210], [182, 196, 222], 0.30 * waveEnv);
-          drawEllipticalGlow(cx, waveY + 18, waveRx * 0.60, waveRy * 0.56, [252, 242, 224], [218, 200, 168], 0.20 * waveEnv);
+          // 4. 돔 위에서 수직으로 떠오르는 디퓨즈 웨이브 (0 -> 상승 -> 0)
+          if (waveEnv > 0.001) {
+            const riseTravel = height * (isMobile ? 0.30 : 0.38);
+            const waveY = domeTopY + 28 - waveRise * riseTravel;
+            const waveScale = 0.78 + 0.38 * waveRise;
+            const waveRx = (isMobile ? width * 0.70 : width * 0.46) * waveScale;
+            const waveRy = (isMobile ? height * 0.32 : height * 0.34) * waveScale;
+
+            drawEllipticalGlow(cx, waveY, waveRx, waveRy, [244, 232, 210], [182, 196, 222], 0.32 * waveEnv);
+            drawEllipticalGlow(cx, waveY + 18, waveRx * 0.60, waveRy * 0.56, [252, 242, 224], [218, 200, 168], 0.22 * waveEnv);
+          }
+
+          ctx.restore();
         }
 
-        ctx.restore();
-
-        // 4. 돔 안쪽 순수 #07090F 덮기 (서브픽셀 번짐 방지)
+        // 5. 돔 안쪽 순수 #07090F 덮기 (서브픽셀 번짐 방지)
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(cx, cy, Math.max(1, rx - 0.35), Math.max(1, ry - 0.35), 0, 0, Math.PI * 2);
@@ -1624,23 +1830,24 @@
         ctx.fill();
         ctx.restore();
 
-        // 5. 실크 헤어라인 (은은한 기본 곡선 + 중앙→양옆 10.6초 드로우 & 페이드 아웃)
+        // 6. 실크 헤어라인 (고정 잔상 제거! 오직 0에서 중앙→양옆으로 그려지고 사라짐)
         const hairlineSpan = Math.min(rx * 0.72, width * 0.50);
         const startAngle = Math.PI * 1.5;
         const maxSpan = Math.PI * 0.44;
         const span = maxSpan * drawP;
 
-        ctx.save();
-        ctx.lineWidth = isMobile ? 1.0 : 1.15;
-        ctx.strokeStyle = makeHairlineGrad(cx, domeTopY, hairlineSpan, 238, 226, 202, 178, 172, 166, 0.22);
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, startAngle - maxSpan, startAngle + maxSpan);
-        ctx.stroke();
-
-        if (span > 0.002 && lineFade > 0.002) {
+        if (span > 0.002 && lineAlpha > 0.002) {
+          ctx.save();
           ctx.lineWidth = isMobile ? 1.25 : 1.45;
           ctx.lineCap = 'round';
-          ctx.strokeStyle = makeHairlineGrad(cx, domeTopY, hairlineSpan, 255, 250, 240, 216, 199, 166, 0.90 * lineFade);
+          ctx.strokeStyle = makeHairlineGrad(
+            cx,
+            domeTopY,
+            hairlineSpan,
+            255, 250, 240,
+            216, 199, 166,
+            0.92 * lineAlpha
+          );
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, ry, 0, startAngle, startAngle + span);
           ctx.stroke();
@@ -1648,8 +1855,8 @@
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, ry, 0, startAngle, startAngle - span, true);
           ctx.stroke();
+          ctx.restore();
         }
-        ctx.restore();
 
         requestAnimationFrame(render);
       }
