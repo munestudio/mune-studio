@@ -757,7 +757,7 @@
     .contact-section {
       background: var(--bg-dark);
       color: var(--text-light);
-      padding: 112px 0 56px;
+      padding: 112px 0 96px;
     }
 
     .contact-grid {
@@ -765,8 +765,6 @@
       grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: 88px;
       align-items: start;
-      padding-bottom: 84px;
-      border-bottom: 1px solid rgba(245, 246, 248, 0.12);
     }
 
     .contact-title {
@@ -1016,113 +1014,217 @@
       transform: translateY(-1px);
     }
 
+    /* ================= FOOTER (Full-bleed Key Color Band) ================= */
     .site-footer {
-      padding-top: 38px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      font-size: 13px;
-      color: rgba(245, 246, 248, 0.56);
+      background: var(--bg-dark-elevated);
+      color: var(--text-light);
+      border-top: 1px solid rgba(216, 199, 166, 0.16);
+      padding: 76px 0 60px;
+      position: relative;
     }
 
-    .footer-top {
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.32fr) minmax(0, 0.85fr);
+      gap: 48px 40px;
+      align-items: start;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(216, 199, 166, 0.22);
+    }
+
+    .footer-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-logo svg {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-tagline {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: rgba(245, 246, 248, 0.82);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-col-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold-soft);
+      opacity: 0.78;
+      margin-bottom: 18px;
+    }
+
+    .footer-menu-list,
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-menu-list a,
+    .footer-contact-list a {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+
+    .footer-menu-list a:hover,
+    .footer-contact-list a:hover {
+      color: var(--accent-gold-soft);
+    }
+
+    .footer-contact-hours {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: rgba(245, 246, 248, 0.78);
+      letter-spacing: 0.005em;
+    }
+
+    .footer-bottom {
+      padding-top: 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
       flex-wrap: wrap;
-      gap: 20px;
     }
 
-    .footer-contact-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-    }
-
-    .footer-contact-meta a {
-      color: var(--accent-gold-soft);
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .footer-contact-meta a:hover {
-      color: #FFFFFF;
-    }
-
-    .footer-hours {
-      color: rgba(245, 246, 248, 0.56);
-      letter-spacing: 0.01em;
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .footer-links a {
-      color: rgba(245, 246, 248, 0.68);
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: #FFFFFF;
-    }
-
-    .footer-dot {
-      color: rgba(245, 246, 248, 0.25);
-      user-select: none;
-    }
-
-    .footer-top-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(216, 199, 166, 0.32);
-      color: var(--accent-gold-soft) !important;
-      font-size: 14px;
-      line-height: 1;
-      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
-    }
-
-    .footer-top-btn:hover {
-      background: rgba(181, 148, 97, 0.18);
-      border-color: var(--accent-gold-soft);
-      transform: translateY(-2px);
-    }
-
-    .footer-biz {
-      padding-top: 22px;
-      border-top: 1px solid rgba(245, 246, 248, 0.08);
+    .footer-legal {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 12.5px;
-      line-height: 1.75;
-      color: rgba(245, 246, 248, 0.46);
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(245, 246, 248, 0.64);
     }
 
-    .footer-biz-line {
+    .footer-legal-copy {
+      color: rgba(245, 246, 248, 0.78);
+    }
+
+    .footer-legal-line {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px 10px;
+      gap: 4px 8px;
     }
 
     .footer-sep {
-      color: rgba(245, 246, 248, 0.2);
+      color: rgba(216, 199, 166, 0.34);
       user-select: none;
     }
 
-    .footer-copy {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: rgba(245, 246, 248, 0.42);
+    .footer-privacy-link {
+      color: rgba(245, 246, 248, 0.82);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-privacy-link:hover {
+      color: var(--accent-gold-soft);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-social-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 199, 166, 0.36);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .footer-social-circle:hover {
+      border-color: var(--accent-gold-soft);
+      background: rgba(181, 148, 97, 0.16);
+      color: var(--accent-gold-soft);
+      transform: translateY(-2px);
+    }
+
+    /* ================= FLOATING ACTION BUTTONS ================= */
+    .floating-actions {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .floating-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(7, 9, 15, 0.28);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .floating-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .floating-kakao {
+      background: var(--accent-gold-soft);
+      color: var(--bg-dark);
+      border: 1px solid rgba(181, 148, 97, 0.45);
+    }
+
+    .floating-kakao:hover {
+      background: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    .floating-kakao svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .floating-top {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border: 1px solid rgba(216, 199, 166, 0.42);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .floating-top:hover {
+      background: var(--bg-dark-elevated);
+      border-color: var(--accent-gold-soft);
+      color: var(--accent-gold-soft);
+    }
+
+    @media (max-width: 1380px) {
+      .footer-bottom {
+        padding-right: 76px;
+      }
     }
 
     /* ================= MOBILE ================= */
@@ -1134,7 +1236,13 @@
       .contact-grid {
         grid-template-columns: 1fr;
         gap: 56px;
-        padding-bottom: 64px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 28px;
+      }
+      .footer-brand-col {
+        grid-column: 1 / -1;
       }
     }
 
@@ -1206,23 +1314,48 @@
         width: 100%;
       }
       .contact-section {
-        padding: 80px 0 48px;
+        padding: 80px 0 68px;
       }
       .contact-desc {
         margin-bottom: 32px;
       }
-      .footer-top {
+      .site-footer {
+        padding: 56px 0 112px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 36px;
+      }
+      .footer-brand-logo svg {
+        height: 28px;
+      }
+      .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
+        gap: 20px;
+        padding-right: 0;
       }
-      .footer-biz-line {
+      .footer-legal-line {
         flex-direction: column;
         align-items: flex-start;
         gap: 2px;
       }
       .footer-sep {
         display: none;
+      }
+      .floating-actions {
+        right: 16px;
+        bottom: 18px;
+        gap: 10px;
+      }
+      .floating-btn {
+        width: 46px;
+        height: 46px;
+      }
+      .floating-kakao svg {
+        width: 21px;
+        height: 21px;
       }
     }
 
@@ -1568,27 +1701,48 @@
         </form>
       </div>
 
-      <footer class="site-footer">
-        <div class="footer-top">
-          <div class="footer-contact-meta">
-            <a href="mailto:munestudio.creative@gmail.com">munestudio.creative@gmail.com</a>
-            <span class="footer-dot" aria-hidden="true">·</span>
-            <span class="footer-hours">Mon–Fri 10:00–19:00 (KST)</span>
-          </div>
-          <div class="footer-links">
-            <a href="works.html">전체 포트폴리오</a>
-            <span class="footer-dot" aria-hidden="true">·</span>
-            <a href="privacy.html">개인정보처리방침</a>
-            <span class="footer-dot" aria-hidden="true">·</span>
-            <a href="https://pf.kakao.com/_hxjbxgn" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
-            <span class="footer-dot" aria-hidden="true">·</span>
-            <a href="https://blog.naver.com/munestudio_" target="_blank" rel="noopener noreferrer">블로그</a>
-            <a href="#top" class="footer-top-btn" aria-label="맨 위로 이동">↑</a>
-          </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="footer-brand-logo" aria-label="MUNE studio">
+            <svg viewBox="0 0 162 60" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUNE studio">
+              <text x="0" y="34" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-weight="600" letter-spacing="5">MUNE</text>
+              <text x="2" y="52" fill="rgba(216,199,166,0.9)" font-family="Pretendard, sans-serif" font-size="10" font-weight="500" letter-spacing="4.2">· studio ·</text>
+            </svg>
+          </a>
+          <p class="footer-tagline">
+            우린 달빛으로 브랜드의 장점을 밝히는 디자인 스튜디오,<br />
+            뮨스튜디오(MUNE STUDIO)입니다.
+          </p>
         </div>
 
-        <div class="footer-biz">
-          <div class="footer-biz-line">
+        <div>
+          <h3 class="footer-col-title">MENU</h3>
+          <ul class="footer-menu-list">
+            <li><a href="#about">소개</a></li>
+            <li><a href="#services">서비스</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">CONTACT</h3>
+          <ul class="footer-contact-list">
+            <li><a href="https://pf.kakao.com/_hxjbxgn" target="_blank" rel="noopener noreferrer">카카오채널 상담 · 뮨스튜디오</a></li>
+            <li><a href="mailto:munestudio.creative@gmail.com">munestudio.creative@gmail.com</a></li>
+            <li class="footer-contact-hours">Mon–Fri 10:00–19:00 (KST)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <div class="footer-legal-copy">© 2026 MUNE STUDIO. All rights reserved.</div>
+          <div class="footer-legal-line">
             <span>MUNE STUDIO · munestudio.kr</span>
             <span class="footer-sep">|</span>
             <span>상호명: 뮨스튜디오(MUNE STUDIO)</span>
@@ -1596,15 +1750,28 @@
             <span>대표: 송진희</span>
             <span class="footer-sep">|</span>
             <span>사업자등록번호: 486-01-03815</span>
+            <span class="footer-sep">|</span>
+            <a href="privacy.html" class="footer-privacy-link">개인정보처리방침</a>
           </div>
-          <div class="footer-biz-line">
-            <span>사업장 소재지: 대전광역시 유성구 은구비남로33번길 13-8, 3층 3408호(지족동, 양지빌딩)</span>
-          </div>
-          <div class="footer-copy">© 2026 MUNE STUDIO. All rights reserved.</div>
         </div>
-      </footer>
+
+        <div class="footer-socials">
+          <a href="#" class="footer-social-circle" aria-label="Instagram">IG</a>
+          <a href="#" class="footer-social-circle" aria-label="Behance">Be</a>
+        </div>
+      </div>
     </div>
-  </section>
+  </footer>
+
+  <!-- FLOATING ACTIONS -->
+  <div class="floating-actions" aria-label="빠른 메뉴">
+    <a href="https://pf.kakao.com/_hxjbxgn" class="floating-btn floating-kakao" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널 상담">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3.5C6.75 3.5 2.5 6.84 2.5 10.95c0 2.66 1.77 5 4.44 6.32-.2.73-.72 2.64-.83 3.05-.13.51.19.5.39.36.16-.11 2.52-1.71 3.54-2.4.64.09 1.3.14 1.96.14 5.25 0 9.5-3.34 9.5-7.47C21.5 6.84 17.25 3.5 12 3.5z" />
+      </svg>
+    </a>
+    <a href="#top" class="floating-btn floating-top" aria-label="맨 위로 이동">↑</a>
+  </div>
 
   <script>
     // Header scroll state
