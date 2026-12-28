@@ -757,163 +757,270 @@
     .contact-section {
       background: var(--bg-dark);
       color: var(--text-light);
-      padding: 104px 0 64px;
+      padding: 112px 0 56px;
     }
 
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 64px;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 88px;
       align-items: start;
-      padding-bottom: 72px;
-      border-bottom: 1px solid var(--hairline-dark);
+      padding-bottom: 84px;
+      border-bottom: 1px solid rgba(245, 246, 248, 0.12);
     }
 
     .contact-title {
-      font-size: clamp(28px, 3.4vw, 40px);
+      font-size: clamp(28px, 3.2vw, 38px);
       font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.028em;
+      color: #FFFFFF;
+      margin-bottom: 16px;
     }
 
     .contact-desc {
-      font-size: 15.5px;
-      color: var(--text-light-muted);
-      line-height: 1.7;
-      margin-bottom: 32px;
+      font-size: 15px;
+      color: rgba(245, 246, 248, 0.68);
+      line-height: 1.72;
+      margin-bottom: 44px;
     }
 
-    .email-copy-btn {
-      display: inline-flex;
+    .contact-directory {
+      border-top: 1px solid rgba(245, 246, 248, 0.12);
+    }
+
+    .contact-dir-row {
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(216, 199, 166, 0.35);
-      color: var(--accent-gold-soft);
-      font-size: 14.5px;
-      font-weight: 500;
-      margin-bottom: 32px;
-      transition: background 0.25s ease;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(245, 246, 248, 0.12);
+      text-align: left;
+      transition: border-color 0.25s ease;
     }
 
-    .email-copy-btn:hover {
-      background: rgba(181, 148, 97, 0.14);
+    .contact-dir-row:hover {
+      border-bottom-color: rgba(216, 199, 166, 0.55);
     }
 
-    .channel-label {
-      font-size: 12px;
+    .contact-dir-key {
+      font-size: 11.5px;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(245, 246, 248, 0.5);
-      margin-bottom: 14px;
+      color: rgba(245, 246, 248, 0.44);
+      min-width: 68px;
     }
 
-    .channel-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .contact-dir-val {
+      flex: 1;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: rgba(245, 246, 248, 0.92);
+      letter-spacing: -0.005em;
+      word-break: break-all;
+      transition: color 0.2s ease;
     }
 
-    .channel-chip {
-      padding: 9px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(245, 246, 248, 0.16);
-      font-size: 13.5px;
-      color: rgba(245, 246, 248, 0.88);
-      transition: all 0.22s ease;
-    }
-
-    .channel-chip:hover {
-      border-color: var(--accent-gold-soft);
+    .contact-dir-row:hover .contact-dir-val {
       color: var(--accent-gold-soft);
-      background: rgba(255, 255, 255, 0.04);
     }
 
+    .contact-dir-action {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(216, 199, 166, 0.85);
+      white-space: nowrap;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-dir-row:hover .contact-dir-action {
+      color: #FFFFFF;
+      transform: translateX(2px);
+    }
+
+    .contact-note {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: rgba(245, 246, 248, 0.42);
+      letter-spacing: 0.01em;
+    }
+
+    /* Frameless underline-driven form matching #about editorial language */
     .contact-form {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 18px;
-      padding: 36px 32px;
-      backdrop-filter: blur(12px);
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 4px 0 0;
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 32px;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 30px;
     }
 
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: rgba(245, 246, 248, 0.78);
-      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+      color: rgba(245, 246, 248, 0.58);
+      margin-bottom: 6px;
+    }
+
+    .form-req {
+      color: var(--accent-gold-soft);
+      margin-left: 2px;
     }
 
     .form-control {
       width: 100%;
-      background: rgba(7, 9, 15, 0.55);
-      border: 1px solid rgba(245, 246, 248, 0.16);
-      border-radius: 10px;
-      padding: 13px 14px;
-      color: #fff;
-      font-size: 14.5px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(245, 246, 248, 0.22);
+      border-radius: 0;
+      padding: 12px 0;
+      color: #F5F6F8;
+      font-size: 15px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(245, 246, 248, 0.28);
     }
 
     .form-control:focus {
-      border-color: var(--accent-gold-soft);
+      border-bottom-color: var(--accent-gold-soft);
+    }
+
+    .form-control:-webkit-autofill,
+    .form-control:-webkit-autofill:hover,
+    .form-control:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #07090F inset;
+      -webkit-text-fill-color: #F5F6F8;
+      caret-color: #F5F6F8;
+    }
+
+    select.form-control {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23D8C7A6' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
+      padding-right: 24px;
+      cursor: pointer;
+    }
+
+    select.form-control option {
+      background: #0E1320;
+      color: #F5F6F8;
     }
 
     textarea.form-control {
-      min-height: 112px;
+      min-height: 92px;
       resize: vertical;
+      line-height: 1.65;
+    }
+
+    .form-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
     .privacy-check {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 13px;
-      color: rgba(245, 246, 248, 0.7);
-      margin-bottom: 22px;
+      color: rgba(245, 246, 248, 0.62);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .privacy-check input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border: 1px solid rgba(245, 246, 248, 0.34);
+      border-radius: 2px;
+      background: transparent;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .privacy-check input[type="checkbox"]::before {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 1.6px solid #07090F;
+      border-bottom: 1.6px solid #07090F;
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+      transition: transform 0.16s ease;
+    }
+
+    .privacy-check input[type="checkbox"]:checked {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold-soft);
+    }
+
+    .privacy-check input[type="checkbox"]:checked::before {
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(1);
     }
 
     .privacy-check a {
       text-decoration: underline;
+      text-underline-offset: 3px;
+      color: rgba(245, 246, 248, 0.85);
+      transition: color 0.2s ease;
+    }
+
+    .privacy-check a:hover {
       color: var(--accent-gold-soft);
     }
 
     .submit-btn {
-      width: 100%;
-      height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 34px;
       border-radius: var(--radius-pill);
-      background: var(--accent-gold);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 700;
-      transition: background 0.25s ease, transform 0.2s ease;
+      background: #F5F6F8;
+      color: #07090F;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background 0.25s ease, transform 0.22s ease;
     }
 
     .submit-btn:hover {
-      background: var(--accent-gold-deep);
+      background: var(--accent-gold-soft);
       transform: translateY(-1px);
     }
 
     .site-footer {
-      padding-top: 40px;
+      padding-top: 38px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
       font-size: 13px;
       color: rgba(245, 246, 248, 0.56);
     }
@@ -944,7 +1051,7 @@
     }
 
     .footer-hours {
-      color: rgba(245, 246, 248, 0.6);
+      color: rgba(245, 246, 248, 0.56);
       letter-spacing: 0.01em;
     }
 
@@ -967,23 +1074,6 @@
     .footer-dot {
       color: rgba(245, 246, 248, 0.25);
       user-select: none;
-    }
-
-    .footer-social-btn {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(245, 246, 248, 0.16);
-      color: rgba(245, 246, 248, 0.78) !important;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-    }
-
-    .footer-social-btn:hover {
-      border-color: var(--accent-gold-soft);
-      color: var(--accent-gold-soft) !important;
-      background: rgba(181, 148, 97, 0.10);
     }
 
     .footer-top-btn {
@@ -1043,6 +1133,8 @@
       }
       .contact-grid {
         grid-template-columns: 1fr;
+        gap: 56px;
+        padding-bottom: 64px;
       }
     }
 
@@ -1103,6 +1195,21 @@
       }
       .form-row {
         grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .form-footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .submit-btn {
+        width: 100%;
+      }
+      .contact-section {
+        padding: 80px 0 48px;
+      }
+      .contact-desc {
+        margin-bottom: 32px;
       }
       .footer-top {
         flex-direction: column;
@@ -1392,45 +1499,48 @@
       <div class="contact-grid">
         <div>
           <div class="section-eyebrow">CONTACT</div>
-          <h2 class="contact-title">브랜드의 다음 장면을<br />함께 설계합니다.</h2>
+          <h2 class="contact-title">새로운 프로젝트,<br />편하게 문의해 주세요.</h2>
           <p class="contact-desc">
-            필요한 작업 범위와 일정만 간단히 남겨주셔도 좋습니다.<br />
-            10년차 대표 디자이너가 직접 검토 후 빠르게 회신드리겠습니다.
+            작업 내용과 일정만 간단히 남겨주시면<br />
+            대표가 직접 확인 후 회신드립니다.
           </p>
-          <button type="button" class="email-copy-btn" id="copyEmailBtn">
-            <span>munestudio.creative@gmail.com</span>
-            <span id="copyStatus">복사</span>
-          </button>
-          <div class="channel-label">QUICK CHANNELS</div>
-          <div class="channel-list">
-            <a href="#" class="channel-chip">카카오톡 채널</a>
-            <a href="#" class="channel-chip">크몽</a>
-            <a href="#" class="channel-chip">네이버 스마트스토어</a>
-            <a href="#" class="channel-chip">숨고</a>
-            <a href="#" class="channel-chip">Behance</a>
-            <a href="#" class="channel-chip">Instagram</a>
-            <a href="https://www.threads.com/@munestudio.design" class="channel-chip" target="_blank" rel="noopener noreferrer">Threads</a>
-            <a href="https://blog.naver.com/munestudio_" class="channel-chip" target="_blank" rel="noopener noreferrer">Naver Blog</a>
-            <a href="https://litt.ly/munestudio" class="channel-chip" target="_blank" rel="noopener noreferrer">Litt.ly</a>
-            <a href="https://www.youtube.com/@munestudio1004" class="channel-chip" target="_blank" rel="noopener noreferrer">YouTube</a>
+
+          <div class="contact-directory">
+            <button type="button" class="contact-dir-row" id="copyEmailBtn">
+              <span class="contact-dir-key">E-MAIL</span>
+              <span class="contact-dir-val">munestudio.creative@gmail.com</span>
+              <span class="contact-dir-action" id="copyStatus">복사</span>
+            </button>
+            <a href="https://pf.kakao.com/_hxjbxgn" class="contact-dir-row" target="_blank" rel="noopener noreferrer">
+              <span class="contact-dir-key">KAKAO</span>
+              <span class="contact-dir-val">카카오톡 채널</span>
+              <span class="contact-dir-action">↗</span>
+            </a>
+            <a href="https://blog.naver.com/munestudio_" class="contact-dir-row" target="_blank" rel="noopener noreferrer">
+              <span class="contact-dir-key">BLOG</span>
+              <span class="contact-dir-val">네이버 블로그</span>
+              <span class="contact-dir-action">↗</span>
+            </a>
           </div>
+
+          <p class="contact-note">평일 10:00 – 19:00 (KST)</p>
         </div>
 
         <form class="contact-form" id="contactForm">
           <div class="form-row">
             <div class="form-group">
-              <label for="cName">성함 / 브랜드명 *</label>
-              <input class="form-control" id="cName" name="name" type="text" placeholder="예) 뮨스튜디오" required />
+              <label for="cName">성함 / 브랜드명<span class="form-req">*</span></label>
+              <input class="form-control" id="cName" name="name" type="text" placeholder="홍길동 / 브랜드명" required />
             </div>
             <div class="form-group">
-              <label for="cPhone">연락처 *</label>
+              <label for="cPhone">연락처<span class="form-req">*</span></label>
               <input class="form-control" id="cPhone" name="phone" type="tel" placeholder="010-0000-0000" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="cEmail">이메일</label>
-              <input class="form-control" id="cEmail" name="email" type="email" placeholder="hello@brand.com" />
+              <input class="form-control" id="cEmail" name="email" type="email" placeholder="example@email.com" />
             </div>
             <div class="form-group">
               <label for="cService">희망 작업</label>
@@ -1446,13 +1556,15 @@
           </div>
           <div class="form-group">
             <label for="cMsg">문의 내용</label>
-            <textarea class="form-control" id="cMsg" name="message" placeholder="제품 링크, 희망 일정, 참고 레퍼런스 등을 자유롭게 남겨주세요."></textarea>
+            <textarea class="form-control" id="cMsg" name="message" placeholder="제품 링크나 참고 레퍼런스, 희망 일정이 있다면 함께 적어주세요."></textarea>
           </div>
-          <label class="privacy-check">
-            <input type="checkbox" required />
-            <span><a href="privacy.html">개인정보처리방침</a>에 동의합니다.</span>
-          </label>
-          <button type="submit" class="submit-btn">프로젝트 문의 보내기</button>
+          <div class="form-footer-bar">
+            <label class="privacy-check">
+              <input type="checkbox" required />
+              <span><a href="privacy.html">개인정보처리방침</a>에 동의합니다.</span>
+            </label>
+            <button type="submit" class="submit-btn">문의 보내기 →</button>
+          </div>
         </form>
       </div>
 
@@ -1468,8 +1580,9 @@
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="privacy.html">개인정보처리방침</a>
             <span class="footer-dot" aria-hidden="true">·</span>
-            <a href="#" class="footer-social-btn" aria-label="Instagram">IG</a>
-            <a href="#" class="footer-social-btn" aria-label="Behance">Be</a>
+            <a href="https://pf.kakao.com/_hxjbxgn" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <a href="https://blog.naver.com/munestudio_" target="_blank" rel="noopener noreferrer">블로그</a>
             <a href="#top" class="footer-top-btn" aria-label="맨 위로 이동">↑</a>
           </div>
         </div>
