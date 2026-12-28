@@ -221,25 +221,46 @@
       content: "";
       position: absolute;
       left: 50%;
-      bottom: 108px;
-      width: min(1320px, 145vw);
-      height: 540px;
+      bottom: 92px;
+      width: min(1560px, 165vw);
+      height: 560px;
       transform: translateX(-50%);
-      background: radial-gradient(ellipse at 50% 88%, rgba(255, 255, 255, 0.32) 0%, rgba(216, 199, 166, 0.19) 40%, rgba(181, 148, 97, 0.09) 62%, rgba(7, 9, 15, 0) 84%);
-      -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 20%, #000 100%);
-      mask-image: linear-gradient(to top, transparent 0%, #000 20%, #000 100%);
+      background:
+        radial-gradient(62% 85% at 50% 95%, rgba(245, 246, 248, 0.24) 0%, rgba(216, 199, 166, 0.14) 36%, rgba(181, 148, 97, 0.05) 62%, rgba(7, 9, 15, 0) 82%);
+      filter: blur(42px);
+      -webkit-mask-image:
+        radial-gradient(ellipse 75% 88% at 50% 60%, #000 45%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 26%, #000 82%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 75% 88% at 50% 60%, #000 45%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 26%, #000 82%, transparent 100%);
+      mask-composite: intersect;
       pointer-events: none;
+      z-index: 1;
       animation: heroBreath 10.6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 115% 55% at 50% 108%, rgba(7, 9, 15, 0.94) 0%, rgba(7, 9, 15, 0.65) 56%, transparent 78%),
+        linear-gradient(to right, #07090F 0%, transparent 16%, transparent 84%, #07090F 100%),
+        linear-gradient(to bottom, #07090F 0%, transparent 18%, transparent 86%, #07090F 100%);
+      pointer-events: none;
+      z-index: 1;
     }
 
     @keyframes heroBreath {
       0%, 100% {
-        opacity: 0.55;
-        transform: translateX(-50%) translateY(20px) scale(0.92);
+        opacity: 0.62;
+        transform: translateX(-50%) translateY(18px) scale(0.95);
       }
       50% {
         opacity: 1;
-        transform: translateX(-50%) translateY(-28px) scale(1.12);
+        transform: translateX(-50%) translateY(-22px) scale(1.06);
       }
     }
 
@@ -1445,7 +1466,7 @@
       e.target.reset();
     });
 
-    // Version A Boosted: 10.6s Fixed Dome Line Draw -> Rich Upward-Only Clipped Diffuse Wave
+    // Version A Seamless: Smooth Edge-Faded Rising Wave + Silky Dome Line Draw (10.6s)
     (function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
@@ -1479,94 +1500,47 @@
 
         const isMobile = width < 768;
         const cx = width * 0.5;
-        const rx = isMobile ? Math.max(width * 0.92, 380) : Math.max(width * 1.06, 1180);
-        const ry = isMobile ? rx * 0.42 : rx * 0.28;
-        const domeTopY = height - (isMobile ? 116 : 148);
+        const rx = isMobile ? Math.max(width * 0.96, 400) : Math.max(width * 1.12, 1260);
+        const ry = isMobile ? rx * 0.36 : rx * 0.24;
+        const domeTopY = height - (isMobile ? 112 : 142);
         const cy = domeTopY + ry;
 
         const drawRaw = Math.min(1, t / 0.28);
         const drawP = easeOutCubic(drawRaw);
 
-        const waveRaw = Math.max(0, Math.min(1, (t - 0.22) / 0.78));
+        const waveRaw = Math.max(0, Math.min(1, (t - 0.20) / 0.80));
         const waveRise = easeInOutSine(waveRaw);
         const waveFade = Math.sin(waveRaw * Math.PI);
         const loopFade = t > 0.92 ? (1 - (t - 0.92) / 0.08) : 1;
 
-        // Clip strictly ABOVE the dome curve so light never spills below the dome
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(width, 0);
-        ctx.lineTo(width, height);
-        ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.96, Math.PI * 1.04, true);
-        ctx.lineTo(0, height);
-        ctx.closePath();
-        ctx.clip();
-
-        // 1. Primary Vertically-Rising Diffuse Wave (boosted volume)
+        // 1. Soft rising wave glow strictly as a feathered radial arc (no fillRect box)
         if (waveRaw > 0) {
-          const glowY = domeTopY - 46 - waveRise * (isMobile ? 160 : 255);
-          const rxGlow = isMobile ? width * 1.06 : width * 0.86;
-          const ryGlow = isMobile ? height * 0.64 : height * 0.72;
-
-          ctx.save();
-          ctx.translate(cx, glowY);
-          ctx.scale(rxGlow / ryGlow, 1);
-          const grad = ctx.createRadialGradient(0, 0, 14, 0, 0, ryGlow);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${0.46 * waveFade * loopFade})`);
-          grad.addColorStop(0.34, `rgba(216, 199, 166, ${0.30 * waveFade * loopFade})`);
-          grad.addColorStop(0.68, `rgba(181, 148, 97, ${0.14 * waveFade * loopFade})`);
+          const glowY = domeTopY - 65 - waveRise * (isMobile ? 110 : 180);
+          const glowR = isMobile ? width * 0.72 : Math.min(width * 0.58, 780);
+          const grad = ctx.createRadialGradient(cx, glowY, 12, cx, glowY, glowR);
+          grad.addColorStop(0, `rgba(245, 246, 248, ${0.22 * waveFade * loopFade})`);
+          grad.addColorStop(0.45, `rgba(216, 199, 166, ${0.11 * waveFade * loopFade})`);
           grad.addColorStop(1, 'rgba(7, 9, 15, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(0, 0, ryGlow, 0, Math.PI * 2);
+          ctx.arc(cx, glowY, glowR, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
 
-        // 2. Dual Crest Bloom (wide mist + tight rim highlight above hairline)
-        const crestAlpha = (0.42 * drawP + 0.36 * waveFade) * loopFade;
-        const crestWide = ctx.createRadialGradient(cx, domeTopY - 28, 12, cx, domeTopY - 28, isMobile ? 420 : 760);
-        crestWide.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.75, crestAlpha * 0.80)})`);
-        crestWide.addColorStop(0.46, `rgba(216, 199, 166, ${Math.min(0.48, crestAlpha * 0.48)})`);
-        crestWide.addColorStop(1, 'rgba(7, 9, 15, 0)');
-        ctx.fillStyle = crestWide;
-        ctx.fillRect(0, 0, width, height);
-
-        const crestTight = ctx.createRadialGradient(cx, domeTopY - 4, 2, cx, domeTopY - 4, isMobile ? 240 : 420);
-        crestTight.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.95, crestAlpha * 1.15)})`);
-        crestTight.addColorStop(0.52, `rgba(216, 199, 166, ${Math.min(0.60, crestAlpha * 0.62)})`);
-        crestTight.addColorStop(1, 'rgba(7, 9, 15, 0)');
-        ctx.fillStyle = crestTight;
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.restore();
-
-        // 3. Darken the interior below the dome for crisp 3D contrast
-        ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.04, Math.PI * 1.96);
-        ctx.lineTo(width, height);
-        ctx.lineTo(0, height);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(7, 9, 15, 0.56)';
-        ctx.fill();
-        ctx.restore();
-
-        // 4. Fixed Silky Dome Line Draw (Center -> Outward)
+        // 2. Fixed Silky Dome Line Draw (Center -> Outward, soft horizontal fade)
         const startAngle = Math.PI * 1.5;
-        const maxSpan = Math.PI * 0.44;
+        const maxSpan = Math.PI * 0.42;
         const span = maxSpan * drawP;
 
         if (span > 0.002) {
           ctx.save();
-          ctx.lineWidth = isMobile ? 1.2 : 1.4;
+          ctx.lineWidth = isMobile ? 1.15 : 1.35;
           ctx.lineCap = 'round';
-          const lineGrad = ctx.createLinearGradient(0, domeTopY, width, domeTopY);
+          const lineGrad = ctx.createLinearGradient(cx - rx * 0.72, domeTopY, cx + rx * 0.72, domeTopY);
           lineGrad.addColorStop(0, 'rgba(216, 199, 166, 0)');
-          lineGrad.addColorStop(0.22, `rgba(216, 199, 166, ${0.32 * loopFade})`);
-          lineGrad.addColorStop(0.5, `rgba(245, 246, 248, ${0.72 * loopFade})`);
-          lineGrad.addColorStop(0.78, `rgba(216, 199, 166, ${0.32 * loopFade})`);
+          lineGrad.addColorStop(0.24, `rgba(216, 199, 166, ${0.30 * loopFade})`);
+          lineGrad.addColorStop(0.5, `rgba(245, 246, 248, ${0.74 * loopFade})`);
+          lineGrad.addColorStop(0.76, `rgba(216, 199, 166, ${0.30 * loopFade})`);
           lineGrad.addColorStop(1, 'rgba(216, 199, 166, 0)');
           ctx.strokeStyle = lineGrad;
 
