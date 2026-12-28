@@ -22,7 +22,7 @@
       --bg-light: #F5F6F8;
       --bg-white: #FFFFFF;
       --text-light: #F5F6F8;
-      --text-light-muted: rgba(245, 246, 248, 0.72);
+      --text-light-muted: rgba(245, 246, 248, 0.84);
       --text-dark: #07090F;
       --text-slate: #525B6B;
       --accent-gold: #B59461;
@@ -217,58 +217,12 @@
       overflow: hidden;
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 92px;
-      width: min(1560px, 165vw);
-      height: 560px;
-      transform: translateX(-50%);
-      background:
-        radial-gradient(62% 85% at 50% 95%, rgba(245, 246, 248, 0.24) 0%, rgba(216, 199, 166, 0.14) 36%, rgba(181, 148, 97, 0.05) 62%, rgba(7, 9, 15, 0) 82%);
-      filter: blur(42px);
-      -webkit-mask-image:
-        radial-gradient(ellipse 75% 88% at 50% 60%, #000 45%, transparent 100%),
-        linear-gradient(to top, transparent 0%, #000 26%, #000 82%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        radial-gradient(ellipse 75% 88% at 50% 60%, #000 45%, transparent 100%),
-        linear-gradient(to top, transparent 0%, #000 26%, #000 82%, transparent 100%);
-      mask-composite: intersect;
-      pointer-events: none;
-      z-index: 1;
-      animation: heroBreath 10.6s ease-in-out infinite;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 115% 55% at 50% 108%, rgba(7, 9, 15, 0.94) 0%, rgba(7, 9, 15, 0.65) 56%, transparent 78%),
-        linear-gradient(to right, #07090F 0%, transparent 16%, transparent 84%, #07090F 100%),
-        linear-gradient(to bottom, #07090F 0%, transparent 18%, transparent 86%, #07090F 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @keyframes heroBreath {
-      0%, 100% {
-        opacity: 0.62;
-        transform: translateX(-50%) translateY(18px) scale(0.95);
-      }
-      50% {
-        opacity: 1;
-        transform: translateX(-50%) translateY(-22px) scale(1.06);
-      }
-    }
-
     #hero-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 0;
       display: block;
       pointer-events: none;
     }
@@ -362,9 +316,11 @@
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(7, 9, 15, 0.28);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .btn-outline:hover {
@@ -1466,25 +1422,71 @@
       e.target.reset();
     });
 
-    // Version A Seamless: Smooth Edge-Faded Rising Wave + Silky Dome Line Draw (10.6s)
+    // Version A Final: Planetary Dome Corona + Evenodd Upward-Only Gaussian Rising Wave (10.6s)
     (function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      const coronaCanvas = document.createElement('canvas');
+      const coronaCtx = coronaCanvas.getContext('2d');
+
       let width = 0, height = 0, dpr = 1;
+      let cWidth = 0, cHeight = 0;
       const startTime = performance.now();
       const CYCLE = 10600;
 
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = canvas.offsetWidth || window.innerWidth;
-        height = canvas.offsetHeight || window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // 11-stop smooth Gaussian falloff reaching exact 0.000 at offset 1.0 (zero rings, zero box edges)
+      const GAUSS = [
+        [0.00, 1.000],
+        [0.10, 0.931],
+        [0.20, 0.808],
+        [0.30, 0.654],
+        [0.40, 0.493],
+        [0.50, 0.345],
+        [0.60, 0.221],
+        [0.70, 0.127],
+        [0.80, 0.060],
+        [0.90, 0.019],
+        [1.00, 0.000]
+      ];
+
+      function addMixedGaussian(grad, rgbInner, rgbOuter, peakAlpha) {
+        for (let i = 0; i < GAUSS.length; i++) {
+          const [u, f] = GAUSS[i];
+          const mix = Math.min(1, u * 1.15);
+          const r = Math.round(rgbInner[0] + (rgbOuter[0] - rgbInner[0]) * mix);
+          const g = Math.round(rgbInner[1] + (rgbOuter[1] - rgbInner[1]) * mix);
+          const b = Math.round(rgbInner[2] + (rgbOuter[2] - rgbInner[2]) * mix);
+          grad.addColorStop(u, `rgba(${r}, ${g}, ${b}, ${(peakAlpha * f).toFixed(4)})`);
+        }
       }
-      window.addEventListener('resize', resize);
-      resize();
+
+      function makeCosHorizMask(targetCtx, cx, halfSpan) {
+        const g = targetCtx.createLinearGradient(cx - halfSpan, 0, cx + halfSpan, 0);
+        const steps = 12;
+        for (let i = 0; i <= steps; i++) {
+          const p = i / steps;
+          const x = p * 2 - 1;
+          const a = Math.pow(Math.max(0, Math.cos(x * Math.PI * 0.5)), 2.4);
+          g.addColorStop(p, `rgba(255, 255, 255, ${a.toFixed(4)})`);
+        }
+        return g;
+      }
+
+      function makeHairlineGrad(cx, y, halfSpan, rCore, gCore, bCore, rEdge, gEdge, bEdge, peakAlpha) {
+        const g = ctx.createLinearGradient(cx - halfSpan, y, cx + halfSpan, y);
+        const steps = 10;
+        for (let i = 0; i <= steps; i++) {
+          const p = i / steps;
+          const x = p * 2 - 1;
+          const a = Math.pow(Math.max(0, Math.cos(x * Math.PI * 0.5)), 2.0);
+          const r = Math.round(rEdge + (rCore - rEdge) * a);
+          const gr = Math.round(gEdge + (gCore - gEdge) * a);
+          const b = Math.round(bEdge + (bCore - bEdge) * a);
+          g.addColorStop(p, `rgba(${r}, ${gr}, ${b}, ${(peakAlpha * a).toFixed(4)})`);
+        }
+        return g;
+      }
 
       function easeOutCubic(x) {
         return 1 - Math.pow(1 - x, 3);
@@ -1494,56 +1496,151 @@
         return -(Math.cos(Math.PI * x) - 1) / 2;
       }
 
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = Math.max(1, Math.round(rect.width || window.innerWidth));
+        height = Math.max(1, Math.round(rect.height || window.innerHeight));
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        cWidth = Math.max(1, Math.round(width * 0.5));
+        cHeight = Math.max(1, Math.round(height * 0.5));
+        coronaCanvas.width = cWidth;
+        coronaCanvas.height = cHeight;
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      function drawEllipticalGlow(cx, cy, rx, ry, rgbInner, rgbOuter, peakAlpha) {
+        if (peakAlpha <= 0.001 || rx <= 1 || ry <= 1) return;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(rx, ry);
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        addMixedGaussian(grad, rgbInner, rgbOuter, peakAlpha);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderCorona(cx, cy, rx, ry, coronaSpanX, strength, isMobile) {
+        const s = 0.5;
+        coronaCtx.save();
+        coronaCtx.setTransform(1, 0, 0, 1, 0, 0);
+        coronaCtx.clearRect(0, 0, cWidth, cHeight);
+        coronaCtx.globalCompositeOperation = 'source-over';
+
+        coronaCtx.save();
+        coronaCtx.translate(cx * s, cy * s);
+        coronaCtx.scale(rx * s, ry * s);
+
+        const rBroad = isMobile ? 1.52 : 1.48;
+        const gBroad = coronaCtx.createRadialGradient(0, 0, 1.0, 0, 0, rBroad);
+        addMixedGaussian(gBroad, [240, 226, 198], [182, 194, 218], 0.48 * strength);
+        coronaCtx.fillStyle = gBroad;
+        coronaCtx.beginPath();
+        coronaCtx.arc(0, 0, rBroad, 0, Math.PI * 2);
+        coronaCtx.fill();
+
+        const rTight = isMobile ? 1.15 : 1.12;
+        const gTight = coronaCtx.createRadialGradient(0, 0, 1.0, 0, 0, rTight);
+        addMixedGaussian(gTight, [255, 250, 240], [230, 214, 184], 0.72 * strength);
+        coronaCtx.fillStyle = gTight;
+        coronaCtx.beginPath();
+        coronaCtx.arc(0, 0, rTight, 0, Math.PI * 2);
+        coronaCtx.fill();
+        coronaCtx.restore();
+
+        coronaCtx.globalCompositeOperation = 'destination-in';
+        coronaCtx.fillStyle = makeCosHorizMask(coronaCtx, cx * s, coronaSpanX * s);
+        coronaCtx.fillRect(0, 0, cWidth, cHeight);
+        coronaCtx.restore();
+      }
+
       function render(now) {
         const t = ((now - startTime) % CYCLE) / CYCLE;
         ctx.clearRect(0, 0, width, height);
 
         const isMobile = width < 768;
         const cx = width * 0.5;
-        const rx = isMobile ? Math.max(width * 0.96, 400) : Math.max(width * 1.12, 1260);
-        const ry = isMobile ? rx * 0.36 : rx * 0.24;
-        const domeTopY = height - (isMobile ? 112 : 142);
+        const rx = isMobile ? Math.max(width * 0.78, 300) : Math.max(width * 0.80, 980);
+        const ry = isMobile ? rx * 0.44 : Math.min(rx * 0.34, 460);
+        const domeTopY = height - (isMobile ? 108 : 136);
         const cy = domeTopY + ry;
 
+        // 10.6s seamless periodic loop (zero jump at t = 1.0 -> 0.0)
         const drawRaw = Math.min(1, t / 0.28);
         const drawP = easeOutCubic(drawRaw);
-
-        const waveRaw = Math.max(0, Math.min(1, (t - 0.20) / 0.80));
+        const waveRaw = Math.max(0, Math.min(1, (t - 0.14) / 0.86));
         const waveRise = easeInOutSine(waveRaw);
-        const waveFade = Math.sin(waveRaw * Math.PI);
-        const loopFade = t > 0.92 ? (1 - (t - 0.92) / 0.08) : 1;
+        const waveEnv = Math.pow(Math.sin(waveRaw * Math.PI), 1.15);
+        const breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 - Math.PI * 0.5);
+        const lineFade = t > 0.82 ? 1 - easeInOutSine((t - 0.82) / 0.18) : 1;
 
-        // 1. Soft rising wave glow strictly as a feathered radial arc (no fillRect box)
-        if (waveRaw > 0) {
-          const glowY = domeTopY - 65 - waveRise * (isMobile ? 110 : 180);
-          const glowR = isMobile ? width * 0.72 : Math.min(width * 0.58, 780);
-          const grad = ctx.createRadialGradient(cx, glowY, 12, cx, glowY, glowR);
-          grad.addColorStop(0, `rgba(245, 246, 248, ${0.22 * waveFade * loopFade})`);
-          grad.addColorStop(0.45, `rgba(216, 199, 166, ${0.11 * waveFade * loopFade})`);
-          grad.addColorStop(1, 'rgba(7, 9, 15, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(cx, glowY, glowR, 0, Math.PI * 2);
-          ctx.fill();
+        // 돔 위쪽만 남기는 evenodd 클리핑 (아래쪽 빛 0, 사각형 테두리 0)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(-120, -120, width + 240, height + 240);
+        ctx.moveTo(cx + rx, cy);
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.clip('evenodd');
+
+        // 1. 넓은 수평 대기 미스트 (플래티넘-실버 외곽 → #07090F 자연 감쇠)
+        const atmRx = isMobile ? width * 0.86 : width * 0.52;
+        const atmRy = height * (isMobile ? 0.54 : 0.58) * (0.86 + 0.16 * breath);
+        drawEllipticalGlow(cx, domeTopY + 10, atmRx, atmRy, [228, 214, 186], [174, 188, 218], 0.25 + 0.09 * breath);
+
+        // 2. 돔 곡선을 따라 위쪽으로 퍼지는 오프스크린 코로나 (t=0,1 모두 0.72로 연속 연결)
+        const coronaSpanX = Math.min(rx * 0.74, width * 0.52);
+        const coronaStrength = 0.72 + 0.28 * waveEnv;
+        renderCorona(cx, cy, rx, ry, coronaSpanX, coronaStrength, isMobile);
+        ctx.drawImage(coronaCanvas, 0, 0, width, height);
+
+        // 3. 10.6초 주기로 돔 위에서 떠오르는 수직 디퓨즈 웨이브
+        if (waveRaw > 0 && waveEnv > 0.002) {
+          const riseTravel = height * (isMobile ? 0.30 : 0.36);
+          const waveY = domeTopY + 24 - waveRise * riseTravel;
+          const waveScale = 0.84 + 0.32 * waveRise;
+          const waveRx = (isMobile ? width * 0.70 : width * 0.46) * waveScale;
+          const waveRy = (isMobile ? height * 0.32 : height * 0.34) * waveScale;
+
+          drawEllipticalGlow(cx, waveY, waveRx, waveRy, [244, 232, 210], [182, 196, 222], 0.30 * waveEnv);
+          drawEllipticalGlow(cx, waveY + 18, waveRx * 0.60, waveRy * 0.56, [252, 242, 224], [218, 200, 168], 0.20 * waveEnv);
         }
 
-        // 2. Fixed Silky Dome Line Draw (Center -> Outward, soft horizontal fade)
+        ctx.restore();
+
+        // 4. 돔 안쪽 순수 #07090F 덮기 (서브픽셀 번짐 방지)
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.max(1, rx - 0.35), Math.max(1, ry - 0.35), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#07090F';
+        ctx.fill();
+        ctx.restore();
+
+        // 5. 실크 헤어라인 (은은한 기본 곡선 + 중앙→양옆 10.6초 드로우 & 페이드 아웃)
+        const hairlineSpan = Math.min(rx * 0.72, width * 0.50);
         const startAngle = Math.PI * 1.5;
-        const maxSpan = Math.PI * 0.42;
+        const maxSpan = Math.PI * 0.44;
         const span = maxSpan * drawP;
 
-        if (span > 0.002) {
-          ctx.save();
-          ctx.lineWidth = isMobile ? 1.15 : 1.35;
-          ctx.lineCap = 'round';
-          const lineGrad = ctx.createLinearGradient(cx - rx * 0.72, domeTopY, cx + rx * 0.72, domeTopY);
-          lineGrad.addColorStop(0, 'rgba(216, 199, 166, 0)');
-          lineGrad.addColorStop(0.24, `rgba(216, 199, 166, ${0.30 * loopFade})`);
-          lineGrad.addColorStop(0.5, `rgba(245, 246, 248, ${0.74 * loopFade})`);
-          lineGrad.addColorStop(0.76, `rgba(216, 199, 166, ${0.30 * loopFade})`);
-          lineGrad.addColorStop(1, 'rgba(216, 199, 166, 0)');
-          ctx.strokeStyle = lineGrad;
+        ctx.save();
+        ctx.lineWidth = isMobile ? 1.0 : 1.15;
+        ctx.strokeStyle = makeHairlineGrad(cx, domeTopY, hairlineSpan, 238, 226, 202, 178, 172, 166, 0.22);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, startAngle - maxSpan, startAngle + maxSpan);
+        ctx.stroke();
 
+        if (span > 0.002 && lineFade > 0.002) {
+          ctx.lineWidth = isMobile ? 1.25 : 1.45;
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = makeHairlineGrad(cx, domeTopY, hairlineSpan, 255, 250, 240, 216, 199, 166, 0.90 * lineFade);
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, ry, 0, startAngle, startAngle + span);
           ctx.stroke();
@@ -1551,11 +1648,12 @@
           ctx.beginPath();
           ctx.ellipse(cx, cy, rx, ry, 0, startAngle, startAngle - span, true);
           ctx.stroke();
-          ctx.restore();
         }
+        ctx.restore();
 
         requestAnimationFrame(render);
       }
+
       requestAnimationFrame(render);
     })();
   </script>
