@@ -205,7 +205,7 @@
     /* ================= HERO ================= */
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: 88vh;
       background: var(--bg-dark);
       color: var(--text-light);
       display: flex;
@@ -213,8 +213,32 @@
       justify-content: flex-start;
       align-items: center;
       text-align: center;
-      padding: 168px 24px 190px;
+      padding: 152px 24px 176px;
       overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 40px;
+      width: min(920px, 120vw);
+      height: 460px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 70%, rgba(216, 199, 166, 0.24) 0%, rgba(181, 148, 97, 0.12) 42%, rgba(7, 9, 15, 0) 72%);
+      pointer-events: none;
+      animation: heroBreath 6.4s ease-in-out infinite;
+    }
+
+    @keyframes heroBreath {
+      0%, 100% {
+        opacity: 0.55;
+        transform: translateX(-50%) translateY(20px) scale(0.92);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-28px) scale(1.12);
+      }
     }
 
     #hero-canvas {
@@ -1419,19 +1443,19 @@
       e.target.reset();
     });
 
-    // 10.6s Fixed Dome Line Draw -> Vertically-Rising Diffuse Wave Canvas Animation
+    // Continuous Breathing Diffuse Wave + Traveling Dome Light Pulse
     (function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let width = 0, height = 0, dpr = 1;
       const startTime = performance.now();
-      const CYCLE = 10600;
+      const CYCLE = 6400; // More visible rhythmic 6.4s cycle
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = canvas.offsetWidth;
-        height = canvas.offsetHeight;
+        width = canvas.offsetWidth || window.innerWidth;
+        height = canvas.offsetHeight || window.innerHeight;
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1440,42 +1464,71 @@
       resize();
 
       function render(now) {
-        const t = ((now - startTime) % CYCLE) / CYCLE;
+        const elapsed = (now - startTime) % CYCLE;
+        const t = elapsed / CYCLE;
+        const breath = 0.5 - 0.5 * Math.cos(t * Math.PI * 2); // 0 -> 1 -> 0 smooth wave
+
         ctx.clearRect(0, 0, width, height);
 
         const isMobile = width < 768;
         const cx = width * 0.5;
-        const rx = isMobile ? Math.max(width * 0.92, 420) : Math.max(width * 1.18, 1280);
-        const ry = isMobile ? rx * 0.42 : rx * 0.34;
-        const cy = height + ry - (isMobile ? height * 0.16 : height * 0.22);
+        const rx = isMobile ? Math.max(width * 0.88, 360) : Math.max(width * 0.94, 1040);
+        const ry = isMobile ? rx * 0.44 : rx * 0.30;
+        const domeTopY = height - (isMobile ? 112 : 144);
+        const cy = domeTopY + ry;
 
-        // Ambient diffuse wave glow rising from the dome
-        const waveRise = Math.sin(t * Math.PI);
-        const glowRadius = isMobile ? width * 0.95 : width * 0.72;
-        const glowY = cy - ry + (1 - waveRise) * 42;
+        // 1. Rising Diffuse Wave Aura
+        const waveY = domeTopY - breath * (isMobile ? 130 : 210);
+        const radiusX = isMobile ? width * 0.82 : width * 0.58;
+        const radiusY = isMobile ? height * 0.50 : height * 0.56;
 
-        const g1 = ctx.createRadialGradient(cx, glowY, 10, cx, glowY, glowRadius);
-        g1.addColorStop(0, `rgba(216, 199, 166, ${0.14 + 0.10 * waveRise})`);
-        g1.addColorStop(0.38, `rgba(181, 148, 97, ${0.09 + 0.06 * waveRise})`);
-        g1.addColorStop(0.7, `rgba(120, 140, 175, ${0.04 + 0.03 * waveRise})`);
-        g1.addColorStop(1, 'rgba(7, 9, 15, 0)');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, width, height);
-
-        // Dome hairline arc
         ctx.save();
+        ctx.translate(cx, waveY);
+        ctx.scale(radiusX / radiusY, 1);
+        const gWave = ctx.createRadialGradient(0, 0, 8, 0, 0, radiusY);
+        gWave.addColorStop(0, `rgba(255, 250, 240, ${0.18 + 0.24 * breath})`);
+        gWave.addColorStop(0.32, `rgba(216, 199, 166, ${0.14 + 0.18 * breath})`);
+        gWave.addColorStop(0.65, `rgba(181, 148, 97, ${0.06 + 0.10 * breath})`);
+        gWave.addColorStop(1, 'rgba(7, 9, 15, 0)');
+        ctx.fillStyle = gWave;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.08, Math.PI * 1.92);
-        const arcGrad = ctx.createLinearGradient(0, cy - ry, width, cy - ry);
-        arcGrad.addColorStop(0, 'rgba(216, 199, 166, 0)');
-        arcGrad.addColorStop(0.3, `rgba(216, 199, 166, ${0.22 + 0.18 * waveRise})`);
-        arcGrad.addColorStop(0.5, `rgba(255, 255, 255, ${0.52 + 0.22 * waveRise})`);
-        arcGrad.addColorStop(0.7, `rgba(216, 199, 166, ${0.22 + 0.18 * waveRise})`);
-        arcGrad.addColorStop(1, 'rgba(216, 199, 166, 0)');
-        ctx.strokeStyle = arcGrad;
-        ctx.lineWidth = 1.2;
+        ctx.arc(0, 0, radiusY, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Base Dome Hairline Arc (always softly visible)
+        const startAngle = Math.PI * 1.06;
+        const endAngle = Math.PI * 1.94;
+        ctx.save();
+        ctx.lineWidth = isMobile ? 1.4 : 1.7;
+        const baseGrad = ctx.createLinearGradient(cx - rx * 0.7, domeTopY, cx + rx * 0.7, domeTopY);
+        baseGrad.addColorStop(0, 'rgba(216, 199, 166, 0.05)');
+        baseGrad.addColorStop(0.5, `rgba(216, 199, 166, ${0.42 + 0.28 * breath})`);
+        baseGrad.addColorStop(1, 'rgba(216, 199, 166, 0.05)');
+        ctx.strokeStyle = baseGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, startAngle, endAngle);
         ctx.stroke();
         ctx.restore();
+
+        // 3. Traveling Luminous Light Pulse along the Dome Arc
+        const pulseSpan = 0.24;
+        const pulseCenter = startAngle + (endAngle - startAngle) * t;
+        const pStart = Math.max(startAngle, pulseCenter - pulseSpan);
+        const pEnd = Math.min(endAngle, pulseCenter + pulseSpan);
+
+        if (pEnd > pStart) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(255, 244, 214, 0.9)';
+          ctx.shadowBlur = 18;
+          ctx.lineWidth = isMobile ? 2.4 : 2.8;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, pStart, pEnd);
+          ctx.stroke();
+          ctx.restore();
+        }
 
         requestAnimationFrame(render);
       }
